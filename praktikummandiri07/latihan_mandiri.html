@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Penilaian mahasiswa</title>
+    <style>
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      thead,
+      th {
+        border: 2px solid blue;
+        padding: 10px;
+        text-align: left;
+      }
+      tbody,
+      td {
+        border: 2px solid blue;
+        padding: 10px;
+      }
+
+      tbody tr:nth-child(odd) {
+        background-color: rgba(37, 99, 235, 0.15);
+      }
+      tbody tr td:nth-child(1) {
+        font-weight: bolder;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Form Penilaian Mahasiswa</h1>
+    <label for="namaMahasiswa">Nama Mahasiswa:</label>
+    <input type="text" name="nama" id="namaMahasiswa" /><br />
+    <label for="nilaiMahasiswa">Nilai Mahasiswa:</label>
+    <input type="text" name="nilai" id="nilaiMahasiswa" /><br />
+    <button type="submit">Proses Nilai</button> <br />
+    <br />
+    <table>
+      <thead>
+        <th>Nama</th>
+        <th>Nilai</th>
+        <th>Status</th>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <script>
+      const namaMahasiswa = document.getElementById("namaMahasiswa");
+      const nilaiMahasiswa = document.getElementById("nilaiMahasiswa");
+      const btn = document.querySelector("button");
+      const tbody = document.querySelector("tbody");
+
+      function prosesNilai() {
+        const nama = namaMahasiswa.value.trim();
+        const nilai = nilaiMahasiswa.value.trim();
+
+        const tr = document.createElement("tr");
+        const tdNama = document.createElement("td");
+        const tdNilai = document.createElement("td");
+        const tdStatus = document.createElement("td");
+
+        if (nama === "") {
+          tdNama.textContent = "Kosong";
+          tdStatus.textContent = "Pesan nama wajib diisi";
+        } else if (nilai === "") {
+          tdStatus.textContent = "Pesan nilai wajib diisi";
+        } else if (Number(nilai) > 100) {
+          tdStatus.textContent = "Pesan nilai harus 0 - 100";
+        } else if (Number(nilai) < 0) {
+          tdStatus.textContent = "Pesan nilai harus 0 - 100";
+        } else {
+          tdStatus.textContent = Number(nilai) >= 60 ? "Lulus" : "Tidak lulus";
+        }
+        tdNama.append(nama);
+        tdNilai.append(nilai);
+        tr.appendChild(tdNama);
+        tr.appendChild(tdNilai);
+        tr.appendChild(tdStatus);
+        tbody.appendChild(tr);
+      }
+
+      btn.addEventListener("click", prosesNilai);
+    </script>
+  </body>
+</html>
